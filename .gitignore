@@ -1,0 +1,8 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Local tooling state
+.mypy_cache/
+.pytest_cache/
