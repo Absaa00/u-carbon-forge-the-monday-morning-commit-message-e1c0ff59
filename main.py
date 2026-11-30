@@ -11,6 +11,7 @@ it out, so every run produces byte-identical output.
 
 from __future__ import annotations
 
+import os
 import sys
 from pathlib import Path
 
@@ -41,9 +42,23 @@ def validate(sentence: str) -> None:
         raise ValueError("entry must read as a git commit message")
 
 
+def output_dir() -> Path:
+    """Grader output dir.
+
+    The grader runs with cwd `/`, the repo read-only at /bot, and an empty
+    writable /output (env MAKEFUN_OUTPUT_DIR). Writing next to main.py
+    fails there (read-only /bot -> exit 1), so prefer the env dir and only
+    fall back to a local output/ dir for a plain local run.
+    """
+    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if env_dir:
+        return Path(env_dir)
+    return Path(__file__).resolve().parent / "output"
+
+
 def main() -> int:
     validate(ENTRY)
-    out_dir = Path(__file__).resolve().parent / "output"
+    out_dir = output_dir()
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "entry.txt"
     out_path.write_text(ENTRY + "\n", encoding="utf-8")

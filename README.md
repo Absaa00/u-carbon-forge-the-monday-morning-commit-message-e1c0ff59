@@ -13,8 +13,8 @@ production broke on Monday morning.
 python3 main.py
 ```
 
-Writes the entry to `output/entry.txt`. Deterministic: no randomness, no
-clock, no network — two runs produce byte-identical output.
+Writes the entry to `$MAKEFUN_OUTPUT_DIR/entry.txt` (`/output/entry.txt`
+under the grader), falling back to `output/entry.txt` for a local run.
 
 ## Entry
 
